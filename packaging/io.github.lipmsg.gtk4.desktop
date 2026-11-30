@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Linux IP Messenger
+Comment=LAN messenger compatible with IP Messenger
+Exec=lipmsg
+Icon=io.github.lipmsg.gtk4
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupNotify=true

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkBox" id="log_viewer_root">
+    <property name="orientation">vertical</property>
+    <property name="spacing">8</property>
+    <property name="margin-top">10</property>
+    <property name="margin-bottom">10</property>
+    <property name="margin-start">10</property>
+    <property name="margin-end">10</property>
+
+    <child>
+      <object class="GtkBox" id="toolbar">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">6</property>
+        <child>
+          <object class="GtkLabel">
+            <property name="label">レベル:</property>
+            <property name="xalign">0.0</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkComboBoxText" id="level_combo"/>
+        </child>
+        <child>
+          <object class="GtkEntry" id="search_entry">
+            <property name="placeholder-text">キーワード検索（IP・パケット・メッセージ）</property>
+            <property name="hexpand">True</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkCheckButton" id="auto_scroll_check">
+            <property name="label">自動スクロール</property>
+            <property name="active">True</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="save_all_button">
+            <property name="label">全ログ保存</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="save_filtered_button">
+            <property name="label">検索結果保存</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="copy_button">
+            <property name="label">表示コピー</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="clear_button">
+            <property name="label">ログ消去</property>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="GtkScrolledWindow" id="scroller">
+        <property name="vexpand">True</property>
+        <property name="has-frame">True</property>
+        <child>
+          <object class="GtkTextView" id="text_view">
+            <property name="editable">False</property>
+            <property name="cursor-visible">False</property>
+            <property name="wrap-mode">word-char</property>
+            <property name="monospace">True</property>
+            <style><class name="ipmsg-message-view"/></style>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="GtkBox" id="bottom_bar">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+        <child>
+          <object class="GtkLabel" id="count_label">
+            <property name="label">表示件数: 0</property>
+            <property name="xalign">0.0</property>
+            <property name="hexpand">True</property>
+            <style><class name="ipmsg-status-label"/></style>
+          </object>
+        </child>
+        <child>
+          <object class="GtkButton" id="close_button">
+            <property name="label">閉じる</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

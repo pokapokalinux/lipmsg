@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded app badge -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#bgGrad)"/>
+  <rect x="10" y="10" width="108" height="108" rx="24" fill="none" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- LAN network indicator nodes -->
+  <circle cx="34" cy="30" r="4.5" fill="#93c5fd"/>
+  <circle cx="64" cy="26" r="4.5" fill="#bae6fd"/>
+  <circle cx="94" cy="30" r="4.5" fill="#93c5fd"/>
+  <path d="M34 30 L64 26 L94 30" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+  <!-- Envelope body -->
+  <rect x="22" y="42" width="84" height="56" rx="10" fill="url(#envGrad)"/>
+  <path d="M25 46 L64 75 L103 46" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 93 L49 71 M102 93 L79 71" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Instant lightning / message accent badge -->
+  <circle cx="98" cy="92" r="18" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>
+  <path d="M100 81 L91 93 H98 L96 103 L105 91 H98 Z" fill="#ffffff"/>
+</svg>

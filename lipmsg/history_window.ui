@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkBox" id="history_window_root">
+    <property name="orientation">vertical</property>
+    <property name="spacing">8</property>
+    <property name="margin-top">10</property>
+    <property name="margin-bottom">10</property>
+    <property name="margin-start">10</property>
+    <property name="margin-end">10</property>
+
+    <!-- Top Filter Toolbar -->
+    <child>
+      <object class="GtkBox" id="filter_bar">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+
+        <child>
+          <object class="GtkComboBoxText" id="direction_combo"/>
+        </child>
+
+        <child>
+          <object class="GtkComboBoxText" id="peer_combo"/>
+        </child>
+
+        <child>
+          <object class="GtkCheckButton" id="unopened_check">
+            <property name="label">未読のみ</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkEntry" id="search_entry">
+            <property name="placeholder-text">検索（ユーザ名・ホスト・IP・本文）</property>
+            <property name="hexpand">True</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="clear_filter_button">
+            <property name="label">条件クリア</property>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <!-- Main Split Pane (Top: Message List Table, Bottom: Full Detail View) -->
+    <child>
+      <object class="GtkPaned" id="history_paned">
+        <property name="orientation">vertical</property>
+        <property name="vexpand">True</property>
+        <property name="position">240</property>
+        <property name="wide-handle">True</property>
+
+        <!-- Upper Pane: Official-style Column List -->
+        <child>
+          <object class="GtkBox" id="list_container">
+            <property name="orientation">vertical</property>
+            <property name="spacing">0</property>
+
+            <child>
+              <object class="GtkBox" id="list_header_bar">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">8</property>
+                <style><class name="ipmsg-history-header"/></style>
+
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">種別</property>
+                    <property name="xalign">0.0</property>
+                    <property name="width-request">64</property>
+                    <style><class name="ipmsg-section-label"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">日時</property>
+                    <property name="xalign">0.0</property>
+                    <property name="width-request">148</property>
+                    <style><class name="ipmsg-section-label"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">相手先（ユーザ / ホスト）</property>
+                    <property name="xalign">0.0</property>
+                    <property name="width-request">190</property>
+                    <style><class name="ipmsg-section-label"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">状態</property>
+                    <property name="xalign">0.0</property>
+                    <property name="width-request">74</property>
+                    <style><class name="ipmsg-section-label"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">メッセージ概要</property>
+                    <property name="xalign">0.0</property>
+                    <property name="hexpand">True</property>
+                    <style><class name="ipmsg-section-label"/></style>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <child>
+              <object class="GtkScrolledWindow" id="list_scroller">
+                <property name="vexpand">True</property>
+                <property name="has-frame">True</property>
+                <child>
+                  <object class="GtkListBox" id="history_list_box">
+                    <property name="selection-mode">single</property>
+                    <style><class name="ipmsg-history-list"/></style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- Lower Pane: Selected Message Header + Full Body -->
+        <child>
+          <object class="GtkBox" id="detail_container">
+            <property name="orientation">vertical</property>
+            <property name="spacing">6</property>
+            <property name="margin-top">6</property>
+
+            <child>
+              <object class="GtkBox" id="detail_meta_box">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">8</property>
+                <style><class name="ipmsg-history-meta"/></style>
+
+                <child>
+                  <object class="GtkLabel" id="detail_header_label">
+                    <property name="label">履歴項目を選択すると詳細が表示されます</property>
+                    <property name="xalign">0.0</property>
+                    <property name="hexpand">True</property>
+                    <property name="selectable">True</property>
+                    <style><class name="ipmsg-section-label"/></style>
+                  </object>
+                </child>
+
+                <child>
+                  <object class="GtkLabel" id="detail_flags_label">
+                    <property name="label"></property>
+                    <property name="xalign">1.0</property>
+                    <style><class name="ipmsg-status-label"/></style>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <child>
+              <object class="GtkScrolledWindow" id="detail_scroller">
+                <property name="vexpand">True</property>
+                <property name="has-frame">True</property>
+                <child>
+                  <object class="GtkTextView" id="history_detail_view">
+                    <property name="editable">False</property>
+                    <property name="cursor-visible">False</property>
+                    <property name="wrap-mode">word-char</property>
+                    <style><class name="ipmsg-message-view"/></style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <!-- Bottom Action Bar -->
+    <child>
+      <object class="GtkBox" id="bottom_bar">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">8</property>
+
+        <child>
+          <object class="GtkLabel" id="count_label">
+            <property name="label">0 件</property>
+            <property name="xalign">0.0</property>
+            <property name="hexpand">True</property>
+            <style><class name="ipmsg-status-label"/></style>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="reply_selected_button">
+            <property name="label">この相手に返信</property>
+            <property name="sensitive">False</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="copy_body_button">
+            <property name="label">本文をコピー</property>
+            <property name="sensitive">False</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="delete_selected_button">
+            <property name="label">選択項目を削除</property>
+            <property name="sensitive">False</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="close_button">
+            <property name="label">閉じる</property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

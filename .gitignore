@@ -1,1 +1,3 @@
 __pycache__/
+build/
+lipmsg_gtk4.egg-info/
